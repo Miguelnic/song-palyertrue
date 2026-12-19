@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --bg: #0a0a0c;
+  --text: #f4f4f5;
+  --text-2: #d4d4d8;
+  --text-3: #7d7d87;
+  --text-4: #4a4a52;
+  --surface-bg: rgba(255, 255, 255, 0.03);
+  --surface-border: rgba(255, 255, 255, 0.07);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: rgba(255, 255, 255, 0.09);
+  --fill: rgba(255, 255, 255, 0.85);
+  --track: rgba(255, 255, 255, 0.12);
+  --play-bg: #ffffff;
+  --play-fg: #0a0a0c;
+  --shadow-play: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --viz: 235, 235, 245;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f4f4f6;
+  --text: #18181b;
+  --text-2: #3f3f46;
+  --text-3: #71717a;
+  --text-4: #a1a1aa;
+  --surface-bg: rgba(255, 255, 255, 0.6);
+  --surface-border: rgba(0, 0, 0, 0.08);
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --active-bg: rgba(0, 0, 0, 0.08);
+  --fill: rgba(24, 24, 27, 0.9);
+  --track: rgba(0, 0, 0, 0.15);
+  --play-bg: #18181b;
+  --play-fg: #ffffff;
+  --shadow-play: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --viz: 70, 70, 82;
+  color-scheme: light;
+}
+
+[data-theme='green'] {
+  --bg: #0d1410;
+  --text: #eef5ea;
+  --text-2: #cfe0c8;
+  --text-3: #7a9272;
+  --text-4: #46543f;
+  --surface-bg: rgba(220, 240, 210, 0.04);
+  --surface-border: rgba(200, 235, 185, 0.09);
+  --hover-bg: rgba(200, 235, 185, 0.06);
+  --active-bg: rgba(200, 235, 185, 0.11);
+  --fill: rgba(206, 226, 196, 0.9);
+  --track: rgba(200, 235, 185, 0.14);
+  --play-bg: #e2eeda;
+  --play-fg: #0d1410;
+  --shadow-play: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --viz: 150, 185, 130;
+  color-scheme: dark;
+}
+
+[data-theme='purple'] {
+  --bg: #120e19;
+  --text: #f2edfa;
+  --text-2: #ddd2ec;
+  --text-3: #8f7fa8;
+  --text-4: #554a68;
+  --surface-bg: rgba(235, 225, 250, 0.04);
+  --surface-border: rgba(225, 210, 250, 0.09);
+  --hover-bg: rgba(225, 210, 250, 0.06);
+  --active-bg: rgba(225, 210, 250, 11%);
+  --fill: rgba(226, 214, 244, 0.9);
+  --track: rgba(225, 210, 250, 0.14);
+  --play-bg: #eae2f6;
+  --play-fg: #120e19;
+  --shadow-play: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --viz: 185, 165, 215;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-2);
+  @apply antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.surface {
+  border: 1px solid var(--surface-border);
+  background: var(--surface-bg);
+  backdrop-filter: blur(20px);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--track);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fill);
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--fill) var(--fill-pct, 80%),
+    var(--track) var(--fill-pct, 80%)
+  );
+  outline: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--fill);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+input[type='range']::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: none;
+  border-radius: 999px;
+  background: var(--fill);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes eq-drift {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-drift 0.9s ease-in-out infinite;
+}
+
+/* ambient blurred backdrop fed by the album art palette */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  transition: background 1.2s ease, opacity 0.6s ease;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% -5%, var(--glow-1, #16181d), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 105%, var(--glow-2, #141216), transparent 70%);
+  filter: blur(60px);
+  opacity: 0.8;
+}
+[data-theme='light'] .ambient-glow {
+  opacity: 0.25;
+}
