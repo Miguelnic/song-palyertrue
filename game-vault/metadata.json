@@ -1,0 +1,6 @@
+{
+  "name": "GAME VAULT",
+  "description": "Plataforma pessoal de acompanhamento, catálogo editorial, avaliações, diário e coleções de jogos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
